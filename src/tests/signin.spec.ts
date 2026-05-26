@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from 'axios';
-import { config } from "../src/config";
-import {expectRejected} from "../src/test-unit";
+import { config } from "../config";
+import {expectRejected} from "../test-unit";
 
 const url = `${ config.BASE_URL }/signin`
 console.log(url)
@@ -61,9 +61,9 @@ describe('SHAPE VALIDATION', () => {
 })
 
 describe('Boundary Value Analysis', () => {
-    it ('username shorter than 4 chars', () =>{
+    it ('username shorter than 4 chars', async () =>{
 
-        const res = axios.post(url, {username: 'abc', password: 'ValidPass@123'}, {validateStatus : () => true});
+        const res = await axios.post(url, {username: 'abc', password: 'ValidPass@123'}, {validateStatus : () => true});
         console.log(res.data, 'boundary');
         if(res.status === 400) {
             expect(res.data).toHaveProperty('message')
@@ -72,9 +72,9 @@ describe('Boundary Value Analysis', () => {
         }
     })
 
-    it ('password longer than 128 chars', () =>{
+    it ('password longer than 128 chars', async () =>{
 
-        const res = axios.post(url, {username: 'validuser', password: 'A@1' + 'a'.repeat(128)}, {validateStatus : () => true});
+        const res = await axios.post(url, {username: 'validuser', password: 'A@1' + 'a'.repeat(128)}, {validateStatus : () => true});
         console.log(res.data, 'boundary');
         if(res.status === 400) {
             expect(res.data).toHaveProperty('message')
@@ -87,8 +87,11 @@ describe('Boundary Value Analysis', () => {
 describe.only('Verifying headers', () => {
     it('username shorter than 4 chars', async() =>{
 
-        const res = axios.post(url, {username: 'abc', password: 'ValidPass@123'}, {validateStatus : () => true});
+        const res = await axios.post(url, {username: 'abc', password: 'ValidPass@123'}, {validateStatus : () => true});
         console.log(res.data, 'boundary');
         expect(res.headers['content-type']).toContain('application/json');
     })
 })
+
+
+
