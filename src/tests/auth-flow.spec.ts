@@ -17,12 +17,16 @@ let signInResponse!: AxiosResponse;
 let sessionCookie: string;
 
 beforeAll(async () => {
+    console.log('username:', JSON.stringify(config.TEST_USERNAME))
+console.log('password:', JSON.stringify(config.TEST_PASSWORD))
     signInResponse = await axios.post(url, credentials, {
         headers: {
             'x-test-secret': TEST_CLEANUP_SECRET,
         },
         validateStatus: () => true,
     })
+console.log(signInResponse.data)
+
     const raw = signInResponse.headers['set-cookie'];
     const cookies = (()=>{
         if(Array.isArray(raw)) return raw;
